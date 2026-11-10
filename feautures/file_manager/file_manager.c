@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include <stdlib.h>
+#include "../../debugmalloc.h"
 
 /**
  * Betölti az adatokat egy láncolt listába, az álaltunk megadott helyről
@@ -13,6 +14,7 @@ TaskItem* load_simulation_source_data(char* file_name) {
     FILE* file;
     file = fopen(file_name, "r");
     if (file == NULL) {
+        printf("A file nem talalhato!\n");
         return NULL;
     }
     char elso_sor[21];

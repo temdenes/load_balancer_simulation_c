@@ -21,15 +21,19 @@ int main(void) {
         switch (menupont) {
             case 1:
                 simulation_menu();
+                break;
             case 2:
                 create_simulation_source_file();
+                break;
             case 3:
                 open_and_and_view_res();
+                break;
             case -1:
                 printf("Kilépés a programból folyanatban..\n");
                 break;
             default:
                 printf("Hibás menüpont!\n");
+                break;
         }
     }
     return 0;
