@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <pthread.h>
 #include <sys/sysctl.h>
+#include <time.h>
 #include "simulator.h"
 #include "../file_manager/file_manager.h"
 #include "../../debugmalloc.h"
 #include "algorithms.h"
 #include "../data/data_manager.h"
+#include "../viewer/viewer.h"
 
 typedef struct Quee {
     TaskItem* actual;
@@ -63,13 +65,17 @@ void* thread_workflow(void *data) {
             TaskItem* current_task = thread_data->quee->actual;
             thread_data->quee->actual = thread_data->quee->actual->next;
             pthread_mutex_unlock(&thread_data->quee->lock);
+            clock_t start = clock();
             int res_num = thread_data->type ==  COUNT_PRIMES ?
                 count_primes_interval(current_task->num1, current_task->num2) :
                 get_gcd(current_task->num1, current_task->num2);
+            clock_t end = clock();
+            double runtime_ms = ((double)(end - start) / CLOCKS_PER_SEC) * 1000.0;
             TaskItemRes* res;
             res = (TaskItemRes*) malloc(sizeof(TaskItemRes));
             res->res_num = res_num;
-            res->worker_num = thread_data->id;
+            res->worker_num = thread_data->id+1;
+            res->runtime_ms = runtime_ms;
             current_task->res = res;
         } else {
             pthread_mutex_unlock(&thread_data->quee->lock);
@@ -137,10 +143,25 @@ static void start_simulation(SimulationType type) {
         printf("[-1] Kilépés a szimlációból\n");
         printf("Kérjük válassz a fentebbi menüpontok közül: ");
         scanf("%d", &selection_menu);
+        while (getchar() != '\n');
         switch (selection_menu) {
             case 1:
+                /**
+                 * Forras: https://zetcode.com/clang/getline/
+                **/
+                size_t len = 0;
+                ssize_t read;
+
+                printf("Add meg a menteni kívánt fájl nevét kiterjesztések nélkül: ");
+                read = getline(&file_name, &len, stdin);
+                if (save_simulation_res_data(file_name, tasks)) {
+                    printf("A fájl mentése sikeres!\n");
+                } else {
+                    printf("A fájl mentése sikertelen\n");
+                }
                 break;
             case 2:
+                view_res_data(tasks);
                 break;
             default:
                 printf("Hibás menüpont!\n");

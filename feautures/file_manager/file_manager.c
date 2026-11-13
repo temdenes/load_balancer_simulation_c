@@ -136,6 +136,18 @@ TaskItem* load_simulation_res_data(char* file_name) {
 bool save_simulation_res_data(char* file_name, TaskItem* data) {
     FILE* file;
     file = fopen(file_name, "w");
-
+    if (file == NULL) {
+        fclose(file);
+        return false;
+    }
+    fprintf(file, "task_id;in_num1;in_num2;out_num;runtime_ms;worker_num\n");
+    while (data != NULL) {
+        TaskItemRes* res = data->res;
+        fprintf(file, "%d;%d;%d;%d;%lf;%d\n", data->id, data->num1, data->num2,
+            res->res_num, res->runtime_ms, res->worker_num);
+        data = data->next;
+    }
+    fclose(file);
+    return true;
 }
 

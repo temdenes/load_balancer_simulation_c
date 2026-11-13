@@ -6,7 +6,16 @@
  * @return Az adott szám prím-e
  */
 static bool is_prime(int num) {
-    for (int i = 2; i < num / 2 + 1; i++) {
+    if (num < 2) {
+        return false;
+    }
+    if (num == 2) {
+        return true;
+    }
+    if (num % 2 == 0) {
+        return false;
+    }
+    for (int i = 3; i <= num / i; i += 2) {
         if (num % i == 0) {
             return false;
         }
@@ -39,7 +48,7 @@ int count_primes_interval(int num1, int num2) {
  * @return Visszaadja a két szám legnagyobb közös osztóját
  */
 int get_gcd(int num1, int num2) {
-    if (num1 % num2) {
+    if (num2 == 0) {
         return num1;
     }
     return get_gcd(num2, num1 % num2);
