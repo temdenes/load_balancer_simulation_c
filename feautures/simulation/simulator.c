@@ -86,6 +86,37 @@ void* thread_workflow(void *data) {
     pthread_exit(NULL);
 }
 
+static void simulation_res_menu(TaskItem* tasks) {
+    char* file_name;
+    int selection_menu = 0;
+    while (selection_menu != -1) {
+        printf("[1]  Szimuláció mentése\n");
+        printf("[2]  Szimulációs adatok megtekintése\n");
+        printf("[-1] Kilépés a szimlációból\n");
+        printf("Kérjük válassz a fentebbi menüpontok közül: ");
+        scanf("%d", &selection_menu);
+        while (getchar() != '\n');
+        switch (selection_menu) {
+            case 1:
+                size_t save_len = 0;
+
+                printf("Add meg a menteni kívánt fájl nevét kiterjesztések nélkül: ");
+                getline(&file_name, &save_len, stdin);
+                file_name[strcspn(file_name, "\n")] = '\0';
+                if (save_simulation_res_data(file_name, tasks)) {
+                    printf("A fájl mentése sikeres!\n");
+                } else {
+                    printf("A fájl mentése sikertelen\n");
+                }
+                break;
+            case 2:
+                view_res_data(tasks);
+                break;
+            default:
+                printf("Hibás menüpont!\n");
+        }
+    }
+}
 
 /**
  * Elindítja a szimulációt
@@ -136,36 +167,6 @@ static void start_simulation(SimulationType type) {
         pthread_join(thread[i], NULL);
     }
     free(quee);
-    int selection_menu = 0;
-    while (selection_menu != -1) {
-        printf("[1]  Szimuláció mentése\n");
-        printf("[2]  Szimulációs adatok megtekintése\n");
-        printf("[-1] Kilépés a szimlációból\n");
-        printf("Kérjük válassz a fentebbi menüpontok közül: ");
-        scanf("%d", &selection_menu);
-        while (getchar() != '\n');
-        switch (selection_menu) {
-            case 1:
-                /**
-                 * Forras: https://zetcode.com/clang/getline/
-                **/
-                size_t len = 0;
-                ssize_t read;
-
-                printf("Add meg a menteni kívánt fájl nevét kiterjesztések nélkül: ");
-                read = getline(&file_name, &len, stdin);
-                if (save_simulation_res_data(file_name, tasks)) {
-                    printf("A fájl mentése sikeres!\n");
-                } else {
-                    printf("A fájl mentése sikertelen\n");
-                }
-                break;
-            case 2:
-                view_res_data(tasks);
-                break;
-            default:
-                printf("Hibás menüpont!\n");
-        }
-    }
+    simulation_res_menu(tasks);
     free_linked_list(tasks);
 }

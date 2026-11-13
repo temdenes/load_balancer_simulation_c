@@ -135,6 +135,7 @@ TaskItem* load_simulation_res_data(char* file_name) {
  */
 bool save_simulation_res_data(char* file_name, TaskItem* data) {
     FILE* file;
+    strcat(file_name, ".csv");
     file = fopen(file_name, "w");
     if (file == NULL) {
         fclose(file);
