@@ -14,4 +14,6 @@ add_executable(load_balancer main.c
         feautures/viewer/viewer.h
         feautures/viewer/viewer.c
         feautures/simulation_source/simulation_source_creator.c
-        feautures/simulation_source/simulation_source_creator.h)
+        feautures/simulation_source/simulation_source_creator.h
+        feautures/data/data_manager.c
+        feautures/data/data_manager.h)

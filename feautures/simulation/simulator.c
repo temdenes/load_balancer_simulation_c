@@ -4,6 +4,19 @@
 #include "simulator.h"
 #include "../file_manager/file_manager.h"
 #include "../../debugmalloc.h"
+#include "algorithms.h"
+#include "../data/data_manager.h"
+
+typedef struct Quee {
+    TaskItem* actual;
+    pthread_mutex_t lock;
+} Quee;
+
+typedef struct ThreadData {
+    int id;
+    Quee* quee;
+    SimulationType type;
+} ThreadData;
 
 static void start_simulation(SimulationType type);
 
@@ -41,8 +54,30 @@ void simulation_menu() {
     }
 }
 
-void* thread_workflow(void *args) {
-
+void* thread_workflow(void *data) {
+    ThreadData* thread_data;
+    thread_data = (ThreadData*) data;
+    while (1) {
+        pthread_mutex_lock(&thread_data->quee->lock);
+        if (thread_data->quee->actual != NULL) {
+            TaskItem* current_task = thread_data->quee->actual;
+            thread_data->quee->actual = thread_data->quee->actual->next;
+            pthread_mutex_unlock(&thread_data->quee->lock);
+            int res_num = thread_data->type ==  COUNT_PRIMES ?
+                count_primes_interval(current_task->num1, current_task->num2) :
+                get_gcd(current_task->num1, current_task->num2);
+            TaskItemRes* res;
+            res = (TaskItemRes*) malloc(sizeof(TaskItemRes));
+            res->res_num = res_num;
+            res->worker_num = thread_data->id;
+            current_task->res = res;
+        } else {
+            pthread_mutex_unlock(&thread_data->quee->lock);
+            break;
+        }
+    }
+    free(thread_data);
+    pthread_exit(NULL);
 }
 
 
@@ -71,15 +106,45 @@ static void start_simulation(SimulationType type) {
         }
         tasks = load_simulation_source_data(file_name);
     } while (tasks == NULL);
-    TaskItem* current = tasks;
+    pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+    Quee* quee;
+    quee = (Quee*) malloc(sizeof(Quee));
+    quee->lock = mutex;
+    quee->actual = tasks;
 
     int core_count = 0;
     size_t size = sizeof(core_count);
-    pthread_t thread;
+
 
     sysctlbyname("hw.physicalcpu", &core_count, &size, NULL, 0);
-    for (int i = 1; i <= core_count; i++) {
-        // pthread_create(&thread)
+    pthread_t thread[core_count];
+    for (int i = 0; i < core_count; i++) {
+        ThreadData* thread_data;
+        thread_data = malloc(sizeof(ThreadData));
+        thread_data->id = i;
+        thread_data->quee = quee;
+        thread_data->type = type;
+        pthread_create(&thread[i], NULL, thread_workflow, (void*)thread_data);
     }
-    printf("%d\n", core_count);
+    for (int i = 0; i < core_count; i++) {
+        pthread_join(thread[i], NULL);
+    }
+    free(quee);
+    int selection_menu = 0;
+    while (selection_menu != -1) {
+        printf("[1]  Szimuláció mentése\n");
+        printf("[2]  Szimulációs adatok megtekintése\n");
+        printf("[-1] Kilépés a szimlációból\n");
+        printf("Kérjük válassz a fentebbi menüpontok közül: ");
+        scanf("%d", &selection_menu);
+        switch (selection_menu) {
+            case 1:
+                break;
+            case 2:
+                break;
+            default:
+                printf("Hibás menüpont!\n");
+        }
+    }
+    free_linked_list(tasks);
 }
