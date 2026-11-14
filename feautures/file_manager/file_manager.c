@@ -4,31 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "../../debugmalloc.h"
-
-
-static TaskItem* create_task_item(int id, int num1, int num2, TaskItemRes* res) {
-    TaskItem* item = (TaskItem*) malloc(sizeof(TaskItem));
-    if (item == NULL) {
-        return NULL;
-    }
-    item->id = id;
-    item->num1 = num1;
-    item->num2 = num2;
-    item->res = res;
-    item->next = NULL;
-    return item;
-}
-
-static TaskItemRes* create_task_res(int res_num, int worker_num, double runtime_ms) {
-    TaskItemRes* item = (TaskItemRes*) malloc(sizeof(TaskItemRes));
-    if (item == NULL) {
-        return NULL;
-    }
-    item->res_num = res_num;
-    item->worker_num = worker_num;
-    item->runtime_ms = runtime_ms;
-    return item;
-}
+#include "../data/data_manager.h"
 
 /**
  * Betölti az adatokat egy láncolt listába, az álaltunk megadott helyről
