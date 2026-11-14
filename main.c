@@ -18,6 +18,7 @@ int main(void) {
             menupont = 0;
             continue;
         }
+        while (getchar() != '\n');
         switch (menupont) {
             case 1:
                 simulation_menu();

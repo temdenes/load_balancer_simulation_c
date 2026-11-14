@@ -1,9 +1,23 @@
 #include <stdio.h>
 #include "../../debugmalloc.h"
 #include "../data.h"
+#include "../file_manager/file_manager.h"
+#include "../data/data_manager.h"
+
+void view_res_data(TaskItem* tasks);
 
 void open_and_and_view_res() {
-
+    size_t len = 0;
+    ssize_t read = 0;
+    char *file_name = NULL;
+    printf("Kérlek add meg a szimulációs eredmény fájlt: ");
+    read = getline(&file_name, &len, stdin);
+    if (read > 0 && file_name[read - 1] == '\n') {
+        file_name[read - 1] = '\0';
+    }
+    TaskItem* tasks = load_simulation_res_data(file_name);
+    view_res_data(tasks);
+    free_linked_list(tasks);
 }
 
 void view_res_data(TaskItem* tasks) {

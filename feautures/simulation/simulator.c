@@ -35,7 +35,7 @@ void simulation_menu() {
         printf("[-1] Kilépés\n");
         if (scanf("%d", &menupont) != 1) {
             printf("Hiba: Kérlek, csak számot adj meg!\n");
-            while (getchar() != '\n')
+            while (getchar() != '\n');
             menupont = 0;
         } else {
             while (getchar() != '\n');
@@ -87,7 +87,7 @@ void* thread_workflow(void *data) {
 }
 
 static void simulation_res_menu(TaskItem* tasks) {
-    char* file_name;
+    char* file_name = NULL;
     int selection_menu = 0;
     while (selection_menu != -1) {
         printf("[1]  Szimuláció mentése\n");
@@ -98,11 +98,17 @@ static void simulation_res_menu(TaskItem* tasks) {
         while (getchar() != '\n');
         switch (selection_menu) {
             case 1:
+                /**
+                 * Forras: https://zetcode.com/clang/getline/
+                **/
                 size_t save_len = 0;
+                ssize_t read = 0;
 
                 printf("Add meg a menteni kívánt fájl nevét kiterjesztések nélkül: ");
-                getline(&file_name, &save_len, stdin);
-                file_name[strcspn(file_name, "\n")] = '\0';
+                read = getline(&file_name, &save_len, stdin);
+                if (read > 0 && file_name[read - 1] == '\n') {
+                    file_name[read - 1] = '\0';
+                }
                 if (save_simulation_res_data(file_name, tasks)) {
                     printf("A fájl mentése sikeres!\n");
                 } else {
@@ -137,7 +143,6 @@ static void start_simulation(SimulationType type) {
 
         printf("Add meg a csv forrás fájlt: ");
         read = getline(&file_name, &len, stdin);
-        printf("%s", file_name);
         if (read > 0 && file_name[read - 1] == '\n') {
             file_name[read - 1] = '\0';
         }
