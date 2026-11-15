@@ -9,13 +9,7 @@ static bool is_prime(int num) {
     if (num < 2) {
         return false;
     }
-    if (num == 2) {
-        return true;
-    }
-    if (num % 2 == 0) {
-        return false;
-    }
-    for (int i = 3; i <= num / i; i += 2) {
+    for (int i = 2; i <= num / i; i += 1) {
         if (num % i == 0) {
             return false;
         }

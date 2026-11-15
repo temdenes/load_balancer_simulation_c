@@ -86,6 +86,10 @@ void* thread_workflow(void *data) {
     pthread_exit(NULL);
 }
 
+/**
+ *
+ * @param tasks
+ */
 static void simulation_res_menu(TaskItem* tasks) {
     char* file_name = NULL;
     int selection_menu = 0;
@@ -99,7 +103,7 @@ static void simulation_res_menu(TaskItem* tasks) {
         switch (selection_menu) {
             case 1:
                 /**
-                 * Forras: https://zetcode.com/clang/getline/
+                 * Forrás: https://zetcode.com/clang/getline/
                 **/
                 size_t save_len = 0;
                 ssize_t read = 0;
@@ -157,8 +161,12 @@ static void start_simulation(SimulationType type) {
     int core_count = 0;
     size_t size = sizeof(core_count);
 
-
+    /** Források a cpu magok lekéréséhez:
+     *  https://developer.apple.com/documentation/kernel/1387446-sysctlbyname
+     *  https://developer.apple.com/documentation/kernel/1387446-sysctlbyname/determining_system_capabilities
+    */
     sysctlbyname("hw.physicalcpu", &core_count, &size, NULL, 0);
+    // Részben forrás a thread kezeléshez: https://www.tutorialspoint.com/article/posix-threads-in-os
     pthread_t thread[core_count];
     for (int i = 0; i < core_count; i++) {
         ThreadData* thread_data;
