@@ -122,6 +122,8 @@ static void simulation_res_menu(TaskItem* tasks) {
             case 2:
                 view_res_data(tasks);
                 break;
+            case -1:
+                break;
             default:
                 printf("Hibás menüpont!\n");
         }
