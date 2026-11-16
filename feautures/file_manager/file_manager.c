@@ -55,6 +55,20 @@ TaskItem* load_simulation_source_data(char* file_name) {
  * @return Sikerült-e a mentés vagy sem
  */
 bool save_simualtion_tasks_source(char* file_name, TaskItem* data) {
+    FILE* file;
+    strcat(file_name, ".csv");
+    file = fopen(file_name, "w");
+    if (file == NULL) {
+        fclose(file);
+        return false;
+    }
+    fprintf(file, "task_id;num1;num2\n");
+    while (data != NULL) {
+        TaskItemRes* res = data->res;
+        fprintf(file, "%d;%d;%d\n", data->id, data->num1, data->num2);
+        data = data->next;
+    }
+    fclose(file);
     return true;
 }
 
