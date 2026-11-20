@@ -6,6 +6,9 @@
 
 void view_res_data(TaskItem* tasks);
 
+/**
+ * Bekéri a szimulációs eredményfájlt, majd megjeleníti az adatokat tábláaztos formátumban
+ */
 void open_and_and_view_res() {
     size_t len = 0;
     ssize_t read = 0;
@@ -20,7 +23,15 @@ void open_and_and_view_res() {
     free_linked_list(tasks);
 }
 
+/**
+ * Megjeleníti a láncolt lista adatait táblázatos formátumban, ha a tasks NULL, akkor hibaüzenetet ír ki
+ * @param tasks A feladatok láncolt listában
+ */
 void view_res_data(TaskItem* tasks) {
+    if (tasks == NULL) {
+        printf("HIBA: Nem található adat a megadott listában!\n");
+        return;
+    }
     for (int i = 1; i <= 80; i++) printf("#");
     printf("\n#  ID  #   1. szám   #   2. szám   #  Eredmény   # Futtatási idő  # Szál száma #\n");
     for (int i = 1; i <= 80; i++) printf("#");
