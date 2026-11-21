@@ -7,6 +7,14 @@
 #include <stdlib.h>
 #include "../../debugmalloc.h"
 
+/**
+ * Létrehoz egy láncolt lista elemet a megadott paraméterek után
+ * @param id A feladat id-ja
+ * @param num1 Az első szám
+ * @param num2 A második szám
+ * @param res NULL vagy az eredményekre mutató pointer
+ * @return TaskItem pointer, mely a létrehozott láncolt lista elemre mutat
+ */
 TaskItem* create_task_item(int id, int num1, int num2, TaskItemRes* res) {
     TaskItem* item = (TaskItem*) malloc(sizeof(TaskItem));
     if (item == NULL) {
@@ -20,6 +28,14 @@ TaskItem* create_task_item(int id, int num1, int num2, TaskItemRes* res) {
     return item;
 }
 
+
+/**
+ * Létrehozza a feladat eredményének eltároláshoz szüükésges struktúrát
+ * @param res_num Művelet erdménye
+ * @param worker_num Szál azonosító száma
+ * @param runtime_ms Futási idő
+ * @return Az Eredmény struktúra
+ */
 TaskItemRes* create_task_res(int res_num, int worker_num, double runtime_ms) {
     TaskItemRes* item = (TaskItemRes*) malloc(sizeof(TaskItemRes));
     if (item == NULL) {
@@ -32,6 +48,10 @@ TaskItemRes* create_task_res(int res_num, int worker_num, double runtime_ms) {
 }
 
 
+/**
+ * Felszabadítja a láncolt lista és az elemeknek az eredményét ha van
+ * @param head A láncolt lista első eleme
+ */
 void free_linked_list(TaskItem* head) {
     TaskItem* next = NULL;
     while (head != NULL) {

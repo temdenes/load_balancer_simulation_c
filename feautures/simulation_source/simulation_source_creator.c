@@ -5,6 +5,11 @@
 #include "../file_manager/file_manager.h"
 #include "../data/data_manager.h"
 
+/**
+ * Szimulációs adatokat készít, folyamatosan kéri be  a felhasználótól a szimulációs adatokat,
+ * amíg -1-et nem ír be a felahsználó, ezeket elmenti a memóriába egy láncolt listába.
+ * A végén elkér a felhasználótól egy fájlnevet majd elmenti.
+ */
 void create_simulation_source_file() {
     TaskItem* tasks = NULL;
     TaskItem* current = NULL;

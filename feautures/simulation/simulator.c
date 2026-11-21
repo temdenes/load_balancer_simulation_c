@@ -9,11 +9,23 @@
 #include "../data/data_manager.h"
 #include "../viewer/viewer.h"
 
+/**
+ * A feladatok Pool struktúrája, ennek átadásávla tudják lockolni
+ * és léptetni hoyg aktuálisan hoyg állnak a feladatokkal
+ * @param actual A hátralévő feladatok láncolt listában
+ * @param lock A zároláshoz szükséges lock, az olvasás vagy léptetés miatt hibák elkerülésére
+ */
 typedef struct Quee {
     TaskItem* actual;
     pthread_mutex_t lock;
 } Quee;
 
+/**
+ * A szálnak átadott alapvető adatok
+ * @param id Szál azonosítója
+ * @param quee Feladatok pool
+ * @param type A végrehajtani kívánt algoritmusnak a típusa
+ */
 typedef struct ThreadData {
     int id;
     Quee* quee;
@@ -87,8 +99,8 @@ void* thread_workflow(void *data) {
 }
 
 /**
- *
- * @param tasks
+ * A szimulációs eredmény menü, lehet választani, a mentés, megtekintés és kilépés közt a menüből
+ * @param tasks A szimulációs eredményeknek a káncolt listája
  */
 static void simulation_res_menu(TaskItem* tasks) {
     char* file_name = NULL;
