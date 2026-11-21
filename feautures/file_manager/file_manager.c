@@ -15,16 +15,18 @@ TaskItem* load_simulation_source_data(char* file_name) {
     FILE* file;
     file = fopen(file_name, "r");
     if (file == NULL) {
-        printf("A file nem talalhato!\n");
+        printf("A fájl nem található vagy nem nyitható meg!\n");
         return NULL;
     }
     char elso_sor[21];
     if (fgets(elso_sor, 21, file) == NULL ) {
         fclose(file);
+        printf("Hiba: A fájl üres vagy nem olvasható!\n");
         return NULL;
     }
     if (strcmp(elso_sor, "task_id;num1;num2") != 0 && strcmp(elso_sor, "task_id;num1;num2\n") != 0) {
         fclose(file);
+        printf("Hibás formátum, ezt a fájlt nem lehet beolvasni!\n");
         return NULL;
     }
     TaskItem* root = NULL;
@@ -56,7 +58,11 @@ TaskItem* load_simulation_source_data(char* file_name) {
  */
 bool save_simualtion_tasks_source(char* file_name, TaskItem* data) {
     FILE* file;
-    strcat(file_name, ".csv");
+    int len = strlen(file_name);
+    // Chechkolja hogy .csv végződésű, ha nem akkor beteszi mögé a .csv-t
+    if (len < 4 || strcmp(file_name + len - 4, ".csv") != 0) {
+        strcat(file_name, ".csv");
+    }
     file = fopen(file_name, "w");
     if (file == NULL) {
         fclose(file);
@@ -125,7 +131,11 @@ TaskItem* load_simulation_res_data(char* file_name) {
  */
 bool save_simulation_res_data(char* file_name, TaskItem* data) {
     FILE* file;
-    strcat(file_name, ".csv");
+    int len = strlen(file_name);
+    // Chechkolja hogy .csv végződésű, ha nem akkor beteszi mögé a .csv-t
+    if (len < 4 || strcmp(file_name + len - 4, ".csv") != 0) {
+        strcat(file_name, ".csv");
+    }
     file = fopen(file_name, "w");
     if (file == NULL) {
         fclose(file);
