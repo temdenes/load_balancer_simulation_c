@@ -112,14 +112,13 @@ static void simulation_res_menu(TaskItem* tasks) {
         printf("Kérjük válassz a fentebbi menüpontok közül: ");
         scanf("%d", &selection_menu);
         while (getchar() != '\n');
+        /**
+        * Forrás: https://zetcode.com/clang/getline/
+        **/
+        size_t save_len = 0;
+        ssize_t read = 0;
         switch (selection_menu) {
             case 1:
-                /**
-                 * Forrás: https://zetcode.com/clang/getline/
-                **/
-                size_t save_len = 0;
-                ssize_t read = 0;
-
                 printf("Add meg a menteni kívánt fájl nevét kiterjesztések nélkül: ");
                 read = getline(&file_name, &save_len, stdin);
                 if (read > 0 && file_name[read - 1] == '\n') {

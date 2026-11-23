@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.3)
 project(load_balancer C)
 
-set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD 11)
 
 add_compile_options(-Wall -Werror -pthread)
 
