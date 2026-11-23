@@ -21,7 +21,7 @@ TaskItem* load_simulation_source_data(char* file_name) {
     char elso_sor[21];
     if (fgets(elso_sor, 21, file) == NULL ) {
         fclose(file);
-        printf("Hiba: A fájl üres vagy nem olvasható!\n");
+        printf("A fájl üres vagy nem olvasható!\n");
         return NULL;
     }
     if (strcmp(elso_sor, "task_id;num1;num2") != 0 && strcmp(elso_sor, "task_id;num1;num2\n") != 0) {
@@ -70,7 +70,6 @@ bool save_simualtion_tasks_source(char* file_name, TaskItem* data) {
     }
     fprintf(file, "task_id;num1;num2\n");
     while (data != NULL) {
-        TaskItemRes* res = data->res;
         fprintf(file, "%d;%d;%d\n", data->id, data->num1, data->num2);
         data = data->next;
     }

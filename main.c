@@ -10,7 +10,7 @@ int main(void) {
         printf("Válasz az alábbi menüpontok közül:\n");
         printf("[1] Szimuláció konfigurációs fájl megnyitása\n");
         printf("[2] Új szimulációs adat készítése\n");
-        printf("[3] Szimuláció konfigurációs eredmény fájl megnyitása\n");
+        printf("[3] Szimulációs konfigurációs eredmény fájl megnyitása\n");
         printf("[-1] Kilépés  a programból\n");
         if (scanf("%d", &menupont) != 1) {
             printf("Hiba: Kérlek, csak számot adj meg!\n");

@@ -1,7 +1,9 @@
 cmake_minimum_required(VERSION 4.3)
 project(load_balancer C)
 
-set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD 23)
+
+add_compile_options(-Wall -Werror -pthread)
 
 add_executable(load_balancer main.c
         feautures/simulation/algorithms.c
