@@ -65,7 +65,6 @@ bool save_simualtion_tasks_source(char* file_name, TaskItem* data) {
     }
     file = fopen(file_name, "w");
     if (file == NULL) {
-        fclose(file);
         return false;
     }
     fprintf(file, "task_id;num1;num2\n");
@@ -137,7 +136,6 @@ bool save_simulation_res_data(char* file_name, TaskItem* data) {
     }
     file = fopen(file_name, "w");
     if (file == NULL) {
-        fclose(file);
         return false;
     }
     fprintf(file, "task_id;in_num1;in_num2;out_num;runtime_ms;worker_num\n");

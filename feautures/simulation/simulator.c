@@ -181,15 +181,20 @@ static void start_simulation(SimulationType type) {
     sysctlbyname("hw.physicalcpu", &core_count, &size, NULL, 0);
     // Részben forrás a thread kezeléshez: https://www.tutorialspoint.com/article/posix-threads-in-os
     pthread_t thread[core_count];
+    int created_thread_count = 0;
     for (int i = 0; i < core_count; i++) {
         ThreadData* thread_data;
         thread_data = malloc(sizeof(ThreadData));
         thread_data->id = i;
         thread_data->quee = quee;
         thread_data->type = type;
-        pthread_create(&thread[i], NULL, thread_workflow, (void*)thread_data);
+        if (pthread_create(&thread[i], NULL, thread_workflow, (void*)thread_data)) {
+            free(thread_data);
+            break;
+        }
+        created_thread_count++;
     }
-    for (int i = 0; i < core_count; i++) {
+    for (int i = 0; i < created_thread_count; i++) {
         pthread_join(thread[i], NULL);
     }
     free(quee);
